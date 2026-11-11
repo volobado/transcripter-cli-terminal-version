@@ -1,0 +1,33 @@
+[project]
+name = "transcripter-cli-terminal-version"
+version = "0.1.0"
+description = "Transcribe audio and video from the terminal with the Buzz engine (faster-whisper), reusing Buzz's downloaded models"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Volo Bado" }]
+requires-python = ">=3.10"
+keywords = ["whisper", "faster-whisper", "buzz", "transcription", "speech-to-text", "subtitles", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "faster-whisper>=1.1",
+    "numpy",
+    "nvidia-cublas-cu12; sys_platform == 'win32' or sys_platform == 'linux'",
+    "nvidia-cudnn-cu12>=9,<10; sys_platform == 'win32' or sys_platform == 'linux'",
+]
+
+[project.urls]
+Homepage = "https://github.com/volobado/transcripter-cli-terminal-version"
+
+[project.scripts]
+transcripter = "transcripter.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["transcripter"]
